@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Transaction {
+  id            String   @id @default(cuid())
+  sourceAccount String
+  operations    Json
+  status        String   @default("pending")
+  createdAt     DateTime @default(now())
+  syncedAt      DateTime?
+  relayedBy     String?
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+model MeshPeer {
+  id        String   @id @default(cuid())
+  publicKey String   @unique
+  lastSeen  DateTime @default(now())
+  isOnline  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  @@index([isOnline])
+}
+
+model SyncLog {
+  id        String   @id @default(cuid())
+  peerId    String
+  status    String
+  error     String?
+  createdAt DateTime @default(now())
+
+  @@index([peerId])
+  @@index([createdAt])
+}
