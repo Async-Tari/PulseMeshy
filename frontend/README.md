@@ -1,4 +1,4 @@
-# PulseMesh
+# PulseMeshy
 
 **Offline-first mesh relay infrastructure for Stellar transactions**
 
